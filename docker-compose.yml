@@ -2314,7 +2314,7 @@ services:
     build:
       context: .
       dockerfile: agy.Dockerfile
-    image: rahul/antigravity-web:1.5.2
+    image: rahul/antigravity-web:1.5.3
     pull_policy: never
     # ttyd login (user:password), read by ttyd-auth.sh; file is git-ignored
     secrets:
