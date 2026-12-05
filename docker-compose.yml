@@ -267,7 +267,7 @@ services:
       - ALL
     user: "999:999"
     container_name: immich_redis
-    image: docker.io/valkey/valkey:9@sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d
+    image: docker.io/valkey/valkey:9@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
     labels:
       - "sablier.enable=true"
       - "sablier.group=immich"
@@ -588,7 +588,7 @@ services:
     mem_limit: 128m
     profiles:
       - lazy
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
     container_name: ghostfolio-valkey
     restart: unless-stopped
     labels:
@@ -1594,7 +1594,7 @@ services:
     mem_limit: 128m
     profiles:
       - lazy
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
     container_name: sure-redis
     restart: unless-stopped
     labels:
@@ -1933,7 +1933,7 @@ services:
     mem_limit: 128m
     profiles:
       - lazy
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
     container_name: paperless-redis
     restart: unless-stopped
     labels:
@@ -2076,7 +2076,7 @@ services:
     mem_limit: 128m
     profiles:
       - lazy
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
     container_name: firefly_redis
     restart: unless-stopped
     labels:
@@ -2106,7 +2106,7 @@ services:
     mem_limit: 128m
     profiles:
       - lazy
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70
     container_name: gramps_redis
     restart: unless-stopped
     labels:
