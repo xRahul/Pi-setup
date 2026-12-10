@@ -1,6 +1,6 @@
 # Raspberry Pi Home Lab (Docker)
 
-Production-grade containerized home lab running on a Raspberry Pi 5 (8GB) with Debian Trixie. Manages 56 self-hosted services via Docker Compose with strict security hardening, zero-trust container permissions, scale-to-zero resource management, and unified Tailscale VPN access.
+Production-grade containerized home lab running on a Raspberry Pi 5 (8GB) with Debian Trixie. Manages 57 self-hosted services via Docker Compose with strict security hardening, zero-trust container permissions, scale-to-zero resource management, and unified Tailscale VPN access.
 
 ---
 
@@ -11,7 +11,7 @@ The stack is designed for high reliability, minimal idle power/memory consumptio
 - **Persistent Hairpin Routing:** Local container-to-container and host-to-container HTTPS communication resolves via Tailscale CGNAT without gateway dropouts.
 - **Single Wildcard SSL:** Caddy automatically provisions and renews a single `*.pi.rahulja.in` certificate via Cloudflare DNS-01 ACME challenges.
 - **Scale-to-Zero (Sablier):** Non-essential services sleep when idle and wake on HTTPS request.
-- **100% Resource Hardening:** Explicit memory ceilings (`mem_limit`) and Docker healthchecks across all 56 services protect the 8GB host against kernel OOM lockups.
+- **100% Resource Hardening:** Explicit memory ceilings (`mem_limit`) and Docker healthchecks across all 57 services protect the 8GB host against kernel OOM lockups.
 
 ---
 
@@ -146,7 +146,7 @@ Prune by hand when needed: `docker image prune -af --filter until=168h && docker
 ## 💾 Memory Budget & Resource Hardening (8GB RAM)
 
 ### Overcommit & Sizing Strategy
-Running 56 containers simultaneously on an 8GB board would exhaust physical RAM. The homelab uses a dual-layer strategy:
+Running 57 containers simultaneously on an 8GB board would exhaust physical RAM. The homelab uses a dual-layer strategy:
 1. **Scale-to-Zero:** 46 application stacks sleep via Sablier when idle.
 2. **Strict Cgroup Ceilings:** 100% of services define an explicit `mem_limit`. If a rogue container leaks or spikes (e.g. Immich ML or Paperless OCR), only that container is throttled or restarted by its cgroup—preventing host kernel OOM panics.
 
@@ -225,7 +225,7 @@ printf 'rahul:%s\n' "$(openssl rand -base64 32 | tr -dc A-Za-z0-9 | head -c 24)"
 - Relay Server: `100.109.192.17:21117`
 - Key: output of `cat /home/rahul/docker_data/rustdesk/id_ed25519.pub` (the image has no shell, so read it from the host mount)
 
-`-k _` on both daemons means the key is enforced; clients without it are rejected. The keypair and SQLite peer database live in `${RUSTDESK_DATA_PATH}`.
+`-k _` on both daemons means the key is enforced; clients without it are rejected. The keypair and SQLite peer database live in `${RUSTDESK_DATA_PATH}`, which must be owned by uid 1000 (the containers run as `1000:1000` with `cap_drop: ALL`).
 
 *Full IP allocations and auxiliary backend IPs (Postgres, Valkey, Celery, Tika, Gotenberg) are tracked in `docker-compose.yml`.*
 

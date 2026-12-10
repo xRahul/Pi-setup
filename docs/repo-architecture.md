@@ -8,7 +8,7 @@ Do not paste secret values from `.env` into documentation or commits. Refer stri
 
 ## Key Files & Configuration Map
 
-- [docker-compose.yml](file:///home/rahul/docker/docker-compose.yml): Primary multi-container stack definition (56 services).
+- [docker-compose.yml](file:///home/rahul/docker/docker-compose.yml): Primary multi-container stack definition (57 services).
 - `.env`: Live host configuration, directory paths, and secret tokens (git-ignored).
 - `example.env`: Reference template with default path configurations and empty credential placeholders.
 - `pihole.env`: Live Pi-hole local DNS host mapping source (`FTLCONF_dns_hosts`).
@@ -22,7 +22,7 @@ Do not paste secret values from `.env` into documentation or commits. Refer stri
 
 ## Compose Layout & Networking
 
-The stack manages 56 services across custom bridge networks:
+The stack manages 57 services across custom bridge networks:
 
 ### Networks:
 1. `wg-easy`: Main Docker bridge network (`10.8.1.0/24`, gateway `10.8.1.1`).

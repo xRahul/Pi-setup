@@ -56,6 +56,10 @@ The homelab splits data between fast NVMe storage and bulk media storage:
 sudo mkdir -p /home/rahul/docker_data
 sudo chown -R $USER:$USER /home/rahul/docker_data
 
+# RustDesk runs as uid 1000 with cap_drop ALL, so this dir must be writable
+# by that uid before first start (Docker would create it root-owned).
+sudo install -d -o 1000 -g 1000 /home/rahul/docker_data/rustdesk
+
 # 2. Ensure bulk USB mount directory exists
 sudo mkdir -p /mnt/usb
 
