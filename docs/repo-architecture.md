@@ -8,7 +8,7 @@ Do not paste secret values from `.env` into documentation or commits. Refer stri
 
 ## Key Files & Configuration Map
 
-- [docker-compose.yml](file:///home/rahul/docker/docker-compose.yml): Primary multi-container stack definition (54 services).
+- [docker-compose.yml](file:///home/rahul/docker/docker-compose.yml): Primary multi-container stack definition (56 services).
 - `.env`: Live host configuration, directory paths, and secret tokens (git-ignored).
 - `example.env`: Reference template with default path configurations and empty credential placeholders.
 - `pihole.env`: Live Pi-hole local DNS host mapping source (`FTLCONF_dns_hosts`).
@@ -22,7 +22,7 @@ Do not paste secret values from `.env` into documentation or commits. Refer stri
 
 ## Compose Layout & Networking
 
-The stack manages 54 services across custom bridge networks:
+The stack manages 56 services across custom bridge networks:
 
 ### Networks:
 1. `wg-easy`: Main Docker bridge network (`10.8.1.0/24`, gateway `10.8.1.1`).
@@ -34,10 +34,11 @@ The stack manages 54 services across custom bridge networks:
    - Provides admin-tier Docker socket access to `socket-proxy-admin` for Portainer.
 
 ### Network Namespace Sharing (`10.8.1.48`):
-The core infrastructure containers (`tailscale`, `caddy`, `pihole`, `dnscrypt-proxy`) share Tailscale's network namespace (`network_mode: service:tailscale`):
+The core infrastructure containers (`tailscale`, `caddy`, `pihole`, `dnscrypt-proxy`, `hbbs`, `hbbr`) share Tailscale's network namespace (`network_mode: service:tailscale`):
 - Operates as a single logical network node on the `wg-easy` bridge at IP `10.8.1.48`.
 - Caddy handles TLS termination directly on Tailscale's virtual network interface and forwards requests over `wg-easy` to application containers.
 - Pi-hole binds to local DNS queries on port 53 and forwards upstream queries to DNSCrypt-Proxy on `127.0.0.1:5053`.
+- RustDesk `hbbs` binds `21115/tcp`, `21116/tcp+udp` and `21118/tcp`; `hbbr` binds `21117/tcp` and `21119/tcp`. All are tailnet-reachable at `100.109.192.17`, with no host ports published. Clients must set ID Server `100.109.192.17`, Relay `100.109.192.17:21117`, and the public key from `/root/id_ed25519.pub` inside the `hbbs` container. Keypair and peer database persist in `${RUSTDESK_DATA_PATH}`.
 
 ---
 

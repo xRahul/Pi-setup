@@ -58,6 +58,56 @@ services:
       wg-easy:
         ipv4_address: 10.8.1.48
 
+  # RustDesk Server OSS. Tailnet-only: shares the tailscale namespace, so clients
+  # reach it at 100.109.192.17 (21115/tcp, 21116/tcp+udp, 21117/tcp). No host ports.
+  hbbs:
+    mem_limit: 128m
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: hbbs
+    user: "1000:1000"
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+    command: hbbs -r 100.109.192.17:21117 -k _
+    restart: unless-stopped
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges=true
+    cap_drop:
+      - ALL
+    volumes:
+      - ${RUSTDESK_DATA_PATH}:/root
+    healthcheck:
+      test: ["CMD", "/usr/bin/hbbs", "--version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  hbbr:
+    mem_limit: 128m
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: hbbr
+    user: "1000:1000"
+    network_mode: service:tailscale
+    depends_on:
+      - hbbs
+    command: hbbr -k _
+    restart: unless-stopped
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges=true
+    cap_drop:
+      - ALL
+    volumes:
+      - ${RUSTDESK_DATA_PATH}:/root
+    healthcheck:
+      test: ["CMD", "/usr/bin/hbbr", "--version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
   pihole:
     healthcheck:
       test: ["CMD-SHELL", "pihole status || exit 1"]

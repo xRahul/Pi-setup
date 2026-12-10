@@ -402,6 +402,12 @@
         deviceid: "{{HOMEPAGE_VAR_TAILSCALE_DEVICE_ID}}"
         key: "{{HOMEPAGE_VAR_TAILSCALE_API_KEY}}"
         hideErrors: true
+  - RustDesk Server:
+      icon: rustdesk.png
+      description: Remote desktop rendezvous and relay (tailnet)
+      server: my-docker
+      container: hbbs
+      showStats: true
   - Portainer:
       icon: portainer.png
       href: https://portainer.pi.rahulja.in
