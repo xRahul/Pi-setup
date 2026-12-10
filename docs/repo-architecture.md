@@ -38,7 +38,7 @@ The core infrastructure containers (`tailscale`, `caddy`, `pihole`, `dnscrypt-pr
 - Operates as a single logical network node on the `wg-easy` bridge at IP `10.8.1.48`.
 - Caddy handles TLS termination directly on Tailscale's virtual network interface and forwards requests over `wg-easy` to application containers.
 - Pi-hole binds to local DNS queries on port 53 and forwards upstream queries to DNSCrypt-Proxy on `127.0.0.1:5053`.
-- RustDesk `hbbs` binds `21115/tcp`, `21116/tcp+udp` and `21118/tcp`; `hbbr` binds `21117/tcp` and `21119/tcp`. All are tailnet-reachable at `100.109.192.17`, with no host ports published. Clients must set ID Server `100.109.192.17`, Relay `100.109.192.17:21117`, and the public key from `/root/id_ed25519.pub` inside the `hbbs` container. Keypair and peer database persist in `${RUSTDESK_DATA_PATH}`.
+- RustDesk `hbbs` binds `21115/tcp`, `21116/tcp+udp` and `21118/tcp`; `hbbr` binds `21117/tcp` and `21119/tcp`. All are tailnet-reachable at `100.109.192.17`, with no host ports published. Clients must set ID Server `100.109.192.17`, Relay `100.109.192.17:21117`, and the public key from `id_ed25519.pub` in the host data directory (the image is scratch-based, so read it from the host mount). Keypair and peer database persist in `${RUSTDESK_DATA_PATH}`.
 
 ---
 

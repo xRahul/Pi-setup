@@ -223,7 +223,7 @@ printf 'rahul:%s\n' "$(openssl rand -base64 32 | tr -dc A-Za-z0-9 | head -c 24)"
 
 - ID Server: `100.109.192.17` (port 21116 implied)
 - Relay Server: `100.109.192.17:21117`
-- Key: output of `docker exec hbbs cat /root/id_ed25519.pub`
+- Key: output of `cat /home/rahul/docker_data/rustdesk/id_ed25519.pub` (the image has no shell, so read it from the host mount)
 
 `-k _` on both daemons means the key is enforced; clients without it are rejected. The keypair and SQLite peer database live in `${RUSTDESK_DATA_PATH}`.
 
