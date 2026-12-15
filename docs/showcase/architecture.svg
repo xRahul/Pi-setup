@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 422" role="img" aria-labelledby="diag-title diag-desc" class="arch-diagram">
   <title id="diag-title">Raspberry Pi Home Lab network flow</title>
-  <desc id="diag-desc">Internet and Tailscale traffic enters one gateway container running Caddy, Pi-hole and DNS filtering, reaching 57 Docker services. Sablier wakes idle services on request and data stays on Pi 5 storage.</desc>
+  <desc id="diag-desc">Internet and Tailscale traffic enters one gateway container running Caddy, Pi-hole and DNS filtering, reaching 57 Docker services. Sablier wakes idle services and data stays on Pi 5 storage.</desc>
   <defs>
     <marker id="diag-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path class="darrow-head" d="M0 0 10 5 0 10z"/>
@@ -20,7 +20,7 @@
   <g>
     <rect class="dbox" x="40" y="218" width="320" height="78" rx="14"/>
     <text class="dtitle" x="200.0" y="252" text-anchor="middle">57 Docker services</text>
-    <text class="dsub" x="200.0" y="277" text-anchor="middle">Sablier wakes idle ones on request</text>
+    <text class="dsub" x="200.0" y="277" text-anchor="middle">Sablier wakes idle services</text>
   </g>
   <path class="dedge" marker-end="url(#diag-arrow)" d="M200 296 V324"/>
   <g>

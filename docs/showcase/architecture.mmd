@@ -1,4 +1,4 @@
 flowchart TB
   internet["Internet + Tailscale"] --> gateway["Gateway container<br/>Caddy TLS · Pi-hole · DNS filter"]
-  gateway --> services["57 Docker services<br/>Sablier wakes idle ones on request"]
+  gateway --> services["57 Docker services<br/>Sablier wakes idle services"]
   services --> storage["Pi 5 local storage<br/>data stays on your hardware"]
