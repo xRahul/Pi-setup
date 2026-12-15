@@ -1,15 +1,15 @@
-flowchart LR
-  internet["Internet"]
-  gateway["Gateway (TLS + DNS filter)"]
-  services["Service mesh (57 services)"]
-  wake["Wake proxy"]
-  sleeping["Sleeping services"]
-  remote["Remote access"]
-  storage["Storage"]
+flowchart TB
+    internet["Internet"]
+    remote["Tailscale remote access"]
+    gateway["Gateway<br/>Caddy TLS + Pi-hole DNS"]
+    wake["Sablier wake on request"]
+    sleeping["Idle services sleep"]
+    services["Service mesh<br/>57 containers"]
+    storage[("Pi 5 local storage")]
 
-  internet --> gateway
-  gateway --> services
-  wake --> sleeping
-  sleeping --> services
-  remote --> gateway
-  services --> storage
+    internet --> gateway
+    remote --> gateway
+    gateway --> services
+    wake --> sleeping
+    sleeping --> services
+    services --> storage
