@@ -2,7 +2,7 @@
   "title": "Raspberry Pi Home Lab",
   "shortTitle": "Pi Home Lab",
   "tagline": "57 self-hosted services on one Pi 5 — private, hardened, always-on.",
-  "summary": "A production-grade home lab on a Raspberry Pi 5: dozens of self-hosted services behind a single secure gateway, with idle services sleeping to save power and waking on request. Built for privacy — your data stays on your own hardware.",
+  "summary": "A production-grade home lab on a Raspberry Pi 5: 57 self-hosted services behind a single secure gateway, with idle services sleeping to save power and waking on request. Your data stays on your own hardware.",
   "features": [
     "One secure gateway for all self-hosted services",
     "Ad and tracker blocking at the DNS level",
@@ -27,30 +27,43 @@
     "alt": "Pi home lab network diagram"
   },
   "diagramAlt": "Network diagram from internet through secure gateway to services",
-  "architecture": "All traffic enters through one gateway container sharing a network namespace: the reverse proxy terminates TLS, DNS filtering blocks ads and trackers, and non-essential services sleep via a wake-on-request proxy. Every service runs with explicit memory ceilings and health checks on local storage.",
-  "links": {
-    "releases": "https://github.com/xRahul/Pi-setup/releases/latest"
-  },
+  "architecture": "Tailscale remote access, Caddy reverse proxy, Pi-hole with DNSCrypt and RustDesk share one gateway network namespace. Caddy provisions a single wildcard TLS certificate through Cloudflare DNS-01, while a systemd hairpin route keeps container names working from the host. Sablier sleeps idle services and wakes them on request, and every container has a memory ceiling and health check.",
+  "links": {},
   "license": "GPL-3.0",
   "problem": "Running many self-hosted services on one small computer usually means public ports, scattered certificates, constant idle power draw — and a host that falls over when memory runs out.",
   "architectureLay": "Everything enters through one gateway container: the reverse proxy handles HTTPS, DNS filtering blocks ads and trackers, and idle services sleep until a request wakes them.",
   "decisions": [
     "A single wildcard TLS certificate via Cloudflare DNS-01 removes per-service certificate handling.",
     "A systemd hairpin route makes container DNS names work from the host itself.",
-    "Every service has an explicit memory ceiling and health check, protecting the 8GB host from OOM lockups."
+    "Sablier scales idle services to zero while memory ceilings and health checks protect the 8GB host."
   ],
   "faqs": [
     {
-      "q": "Why combine Tailscale and Caddy in one container?",
-      "a": "Sharing a network namespace lets the reverse proxy, DNS sinkhole, DNSCrypt and remote-access gateway cooperate without exposing separate ports on the LAN."
+      "q": "What runs on it?",
+      "a": "57 containerized services: media and dashboards, development tools, utilities and network services, all defined in Docker Compose."
     },
     {
-      "q": "How do services fit in 8GB?",
-      "a": "Non-essential services scale to zero with Sablier and wake on request, and every container has a memory ceiling and a health check."
+      "q": "How do I reach it from outside home?",
+      "a": "Through a private Tailscale VPN mesh; no router ports are opened to the public internet."
     },
     {
-      "q": "Is anything exposed to the internet?",
-      "a": "Services are reached through the Tailscale mesh with a single wildcard certificate; no inbound ports are forwarded on the router."
+      "q": "How do services fit in 8 GB of RAM?",
+      "a": "Only essential services stay awake. Sablier lets idle ones sleep and wakes them when a request arrives, and every container has a memory limit and health check."
+    },
+    {
+      "q": "How is HTTPS handled?",
+      "a": "Caddy obtains and renews one wildcard certificate through a Cloudflare DNS challenge, so every subdomain shares a single certificate."
+    },
+    {
+      "q": "Can I run it on another machine?",
+      "a": "It targets Raspberry Pi 5 with Debian Trixie, but the Compose files are a readable starting point for any Docker host."
     }
-  ]
+  ],
+  "facts": [
+    "Raspberry Pi 5 · 8 GB",
+    "57 services",
+    "GPL-3.0"
+  ],
+  "seoTitle": "Raspberry Pi Home Lab — 57 self-hosted Docker services",
+  "seoDescription": "A Raspberry Pi 5 home lab running 57 Docker services behind one secure gateway: DNS filtering, wildcard TLS, scale-to-zero and privacy-first storage."
 }
