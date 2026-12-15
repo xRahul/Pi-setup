@@ -1,0 +1,15 @@
+flowchart LR
+  internet["Internet"]
+  gateway["Gateway (TLS + DNS filter)"]
+  services["Service mesh (57 services)"]
+  wake["Wake proxy"]
+  sleeping["Sleeping services"]
+  remote["Remote access"]
+  storage["Storage"]
+
+  internet --> gateway
+  gateway --> services
+  wake --> sleeping
+  sleeping --> services
+  remote --> gateway
+  services --> storage
