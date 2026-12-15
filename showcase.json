@@ -1,1 +1,56 @@
-{"title":"Raspberry Pi Home Lab","shortTitle":"Pi Home Lab","tagline":"57 self-hosted services on one Pi 5 — private, hardened, always-on.","summary":"A production-grade home lab on a Raspberry Pi 5: dozens of self-hosted services behind a single secure gateway, with idle services sleeping to save power and waking on request. Built for privacy — your data stays on your own hardware.","features":["One secure gateway for all self-hosted services","Ad and tracker blocking at the DNS level","Idle services sleep and wake on demand","Hard memory limits keep the little host stable"],"stack":["Docker Compose","Tailscale","Caddy","Pi-hole"],"kind":"server","image":{"src":"docs/showcase/architecture.svg","width":720,"height":480},"imageAlt":"Pi home lab network diagram","diagram":{"src":"docs/showcase/architecture.svg","alt":"Pi home lab network diagram"},"diagramAlt":"Network diagram from internet through secure gateway to services","architecture":"All traffic enters through one gateway container sharing a network namespace: the reverse proxy terminates TLS, DNS filtering blocks ads and trackers, and non-essential services sleep via a wake-on-request proxy. Every service runs with explicit memory ceilings and health checks on local storage.","links":{}}
+{
+  "title": "Raspberry Pi Home Lab",
+  "shortTitle": "Pi Home Lab",
+  "tagline": "57 self-hosted services on one Pi 5 — private, hardened, always-on.",
+  "summary": "A production-grade home lab on a Raspberry Pi 5: dozens of self-hosted services behind a single secure gateway, with idle services sleeping to save power and waking on request. Built for privacy — your data stays on your own hardware.",
+  "features": [
+    "One secure gateway for all self-hosted services",
+    "Ad and tracker blocking at the DNS level",
+    "Idle services sleep and wake on demand",
+    "Hard memory limits keep the little host stable"
+  ],
+  "stack": [
+    "Docker Compose",
+    "Tailscale",
+    "Caddy",
+    "Pi-hole"
+  ],
+  "kind": "server",
+  "image": {
+    "src": "docs/showcase/architecture.svg",
+    "width": 720,
+    "height": 480
+  },
+  "imageAlt": "Pi home lab network diagram",
+  "diagram": {
+    "src": "docs/showcase/architecture.svg",
+    "alt": "Pi home lab network diagram"
+  },
+  "diagramAlt": "Network diagram from internet through secure gateway to services",
+  "architecture": "All traffic enters through one gateway container sharing a network namespace: the reverse proxy terminates TLS, DNS filtering blocks ads and trackers, and non-essential services sleep via a wake-on-request proxy. Every service runs with explicit memory ceilings and health checks on local storage.",
+  "links": {
+    "releases": "https://github.com/xRahul/Pi-setup/releases/latest"
+  },
+  "license": "GPL-3.0",
+  "problem": "Running many self-hosted services on one small computer usually means public ports, scattered certificates, constant idle power draw — and a host that falls over when memory runs out.",
+  "architectureLay": "Everything enters through one gateway container: the reverse proxy handles HTTPS, DNS filtering blocks ads and trackers, and idle services sleep until a request wakes them.",
+  "decisions": [
+    "A single wildcard TLS certificate via Cloudflare DNS-01 removes per-service certificate handling.",
+    "A systemd hairpin route makes container DNS names work from the host itself.",
+    "Every service has an explicit memory ceiling and health check, protecting the 8GB host from OOM lockups."
+  ],
+  "faqs": [
+    {
+      "q": "Why combine Tailscale and Caddy in one container?",
+      "a": "Sharing a network namespace lets the reverse proxy, DNS sinkhole, DNSCrypt and remote-access gateway cooperate without exposing separate ports on the LAN."
+    },
+    {
+      "q": "How do services fit in 8GB?",
+      "a": "Non-essential services scale to zero with Sablier and wake on request, and every container has a memory ceiling and a health check."
+    },
+    {
+      "q": "Is anything exposed to the internet?",
+      "a": "Services are reached through the Tailscale mesh with a single wildcard certificate; no inbound ports are forwarded on the router."
+    }
+  ]
+}
