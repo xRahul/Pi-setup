@@ -1,15 +1,4 @@
 flowchart TB
-    internet["Internet"]
-    remote["Tailscale remote access"]
-    gateway["Gateway<br/>Caddy TLS + Pi-hole DNS"]
-    wake["Sablier wake on request"]
-    sleeping["Idle services sleep"]
-    services["Service mesh<br/>57 containers"]
-    storage[("Pi 5 local storage")]
-
-    internet --> gateway
-    remote --> gateway
-    gateway --> services
-    wake --> sleeping
-    sleeping --> services
-    services --> storage
+  internet["Internet + Tailscale"] --> gateway["Gateway container<br/>Caddy TLS · Pi-hole · DNS filter"]
+  gateway --> services["57 Docker services<br/>Sablier wakes idle ones on request"]
+  services --> storage["Pi 5 local storage<br/>data stays on your hardware"]
