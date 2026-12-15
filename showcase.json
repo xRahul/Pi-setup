@@ -17,9 +17,9 @@
   ],
   "kind": "server",
   "image": {
-    "src": "docs/showcase/architecture.svg",
-    "width": 720,
-    "height": 480
+    "src": "docs/showcase/hero.png",
+    "width": 880,
+    "height": 928
   },
   "imageAlt": "Pi home lab network diagram",
   "diagram": {
@@ -65,5 +65,6 @@
     "GPL-3.0"
   ],
   "seoTitle": "Raspberry Pi Home Lab — 57 self-hosted Docker services",
-  "seoDescription": "A Raspberry Pi 5 home lab running 57 Docker services behind one secure gateway: DNS filtering, wildcard TLS, scale-to-zero and privacy-first storage."
+  "seoDescription": "A Raspberry Pi 5 home lab running 57 Docker services behind one secure gateway: DNS filtering, wildcard TLS, scale-to-zero and privacy-first storage.",
+  "hero": "diagram"
 }
