@@ -1564,7 +1564,7 @@ services:
     mem_limit: 256m
     profiles:
       - lazy
-    image: amruthpillai/reactive-resume:v6.1.1
+    image: amruthpillai/reactive-resume:v6.1.3
     container_name: resume
     restart: unless-stopped
     depends_on:
