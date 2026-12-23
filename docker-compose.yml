@@ -1476,7 +1476,7 @@ services:
     mem_limit: 128m
     profiles:
       - lazy
-    image: binwiederhier/ntfy:v2.38.3
+    image: binwiederhier/ntfy:v2.39.0
     container_name: ntfy
     restart: unless-stopped
     cap_drop:
