@@ -230,8 +230,8 @@ services:
       - ${FILEBROWSER_ROOT_PATH}:/srv
       - ${FIREFOX_DOWNLOADS_PATH}:/srv/firefox-downloads
       - ${PROJECTS_PATH:-/home/rahul/projects}:/srv/projects
-      - ${FILEBROWSER_DB_FILE_PATH}:/database/filebrowser.db
-      - ${FILEBROWSER_CONFIG_SETTING_FILE_PATH}:/config/settings.json
+      - ${FILEBROWSER_CONFIG_DIR:-/home/rahul/docker/filebrowser}:/config
+      - ${FILEBROWSER_DB_DIR:-/home/rahul/docker/filebrowser}:/database
     environment:
       - TZ=${DEFAULT_TZ}
       - PUID=1000
@@ -686,6 +686,9 @@ services:
     logging: *default-logging
     security_opt:
       - no-new-privileges=true
+    volumes:
+      # image declares VOLUME /var/www/html/storage/upload; explicit bind avoids anonymous volume per create
+      - ${FIREFLY_IMPORTER_UPLOAD_PATH:-/home/rahul/docker_data/firefly-importer/upload}:/var/www/html/storage/upload
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
@@ -1443,6 +1446,8 @@ services:
     shm_size: "1gb"
     volumes:
       - ${ARCHIVEBOX_DATA_LOCATION}:/data
+      # image declares VOLUME /out; named volume avoids anonymous volume per create
+      - archivebox_out:/out
     environment:
       - ADMIN_USERNAME=${ARCHIVEBOX_ADMIN_USERNAME}
       - ADMIN_PASSWORD=${ARCHIVEBOX_ADMIN_PASSWORD}
@@ -2453,3 +2458,6 @@ networks:
   homepage-proxy-net:
     driver: bridge
     internal: true
+
+volumes:
+  archivebox_out:
